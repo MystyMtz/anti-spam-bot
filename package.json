@@ -1,0 +1,24 @@
+{
+  "name": "discord-anti-spam-bot",
+  "version": "1.0.0",
+  "description": "Bot Discord anti-spam qui détecte et supprime les liens Discord",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "web": "node web/server.js"
+  },
+  "keywords": ["discord", "bot", "anti-spam"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "express": "^4.18.2",
+    "ejs": "^3.1.9",
+    "express-session": "^1.17.3",
+    "passport": "^0.7.0",
+    "passport-discord": "latest",
+    "dotenv": "^16.3.1",
+    "sqlite3": "^5.1.6",
+    "axios": "^1.6.0"
+  }
+}
