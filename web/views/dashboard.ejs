@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Discord Anti-Spam Bot</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🛡️ Anti-Spam Bot</div>
+            <ul class="nav-links">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/logout">Déconnexion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="user-info">
+                <% if (user) { %>
+                    <img src="<%= user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png` : 'https://cdn.discordapp.com/embed/avatars/0.png' %>" 
+                         alt="Avatar" class="user-avatar">
+                    <div class="user-details">
+                        <h1>Bienvenue, <%= user.username %></h1>
+                        <p>Invitez le bot sur vos serveurs</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-controls">
+                <button id="selectAll" class="btn btn-secondary">Tout sélectionner</button>
+                <button id="inviteSelected" class="btn btn-primary">Inviter la sélection</button>
+            </div>
+
+            <div class="servers-grid" id="serversGrid">
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <p style="color: #ff6b6b;"><%= error %></p>
+                <% } else if (guilds && guilds.length > 0) { %>
+                    <% guilds.forEach(guild => { %>
+                        <div class="server-card" data-guild-id="<%= guild.id %>">
+                            <img src="<%= guild.icon ? `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png` : 'https://cdn.discordapp.com/embed/avatars/0.png' %>" 
+                                 alt="<%= guild.name %>" class="server-icon">
+                            <h3><%= guild.name %></h3>
+                            <p class="server-owner">
+                                <%= guild.owner ? '👑 Propriétaire' : '🔧 Permissions d\'administration' %>
+                            </p>
+                            <div class="server-actions">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" class="server-checkbox" data-guild-id="<%= guild.id %>">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&permissions=8&scope=bot%20applications.commands&guild_id=<%= guild.id %>" 
+                                   class="btn btn-small" target="_blank">
+                                    🤖 Inviter
+                                </a>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <p>Le bot est déjà présent sur tous vos serveurs où vous avez les permissions d'ajout.</p>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Discord Anti-Spam Bot. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

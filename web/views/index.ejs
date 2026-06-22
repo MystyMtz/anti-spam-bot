@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Anti-Spam Bot</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🛡️ Anti-Spam Bot</div>
+            <ul class="nav-links">
+                <li><a href="#features">Fonctionnalités</a></li>
+                <li><a href="#invite">Inviter</a></li>
+                <% if (user) { %>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/logout">Déconnexion</a></li>
+                <% } else { %>
+                    <li><a href="/login">Connexion Discord</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>🛡️ Discord Anti-Spam Bot</h1>
+            <p>Protégez votre serveur Discord contre les liens Discord indésirables</p>
+            <div class="hero-buttons">
+                <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&permissions=8&scope=bot%20applications.commands" 
+                   class="btn btn-primary" target="_blank">
+                    🤖 Ajouter le bot
+                </a>
+                <a href="/login" class="btn btn-secondary">
+                    🔐 Connexion Discord
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>✨ Fonctionnalités</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <h3>Détection automatique</h3>
+                    <p>Détecte automatiquement tous les liens Discord (discord.gg, .gg, discord.com/invite)</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔇</div>
+                    <h3>Mute automatique</h3>
+                    <p>Mute automatiquement les utilisateurs qui envoient des liens Discord</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📬</div>
+                    <h3>Notifications DM</h3>
+                    <p>Envoie automatiquement un message privé aux utilisateurs sanctionnés</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Configuration facile</h3>
+                    <p>Configurez le bot facilement via des commandes slash</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Liste blanche</h3>
+                    <p>Ajoutez des liens Discord autorisés dans une liste blanche</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Logs détaillés</h3>
+                    <p>Recevez des logs détaillés dans un salon dédié</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="invite" class="invite">
+        <div class="container">
+            <h2>🚀 Invitez le bot sur votre serveur</h2>
+            <p>Connectez-vous avec votre compte Discord pour inviter le bot sur plusieurs serveurs en même temps</p>
+            <div class="invite-buttons">
+                <% if (user) { %>
+                    <a href="/dashboard" class="btn btn-primary">
+                        📊 Accéder au Dashboard
+                    </a>
+                <% } else { %>
+                    <a href="/login" class="btn btn-primary">
+                        🔐 Connexion Discord
+                    </a>
+                <% } %>
+                <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&permissions=8&scope=bot%20applications.commands" 
+                   class="btn btn-secondary" target="_blank">
+                    🤖 Ajouter le bot
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Discord Anti-Spam Bot. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
